@@ -1,0 +1,34 @@
+{% extends "announcements/base.html" %}
+
+{% block title %}{{ announcement.title }}{% endblock %}
+
+{% block content %}
+<h1>{{ announcement.title }}</h1>
+
+<p>
+  <span id="shortText">{{ announcement.content|truncatechars:60 }}</span>
+  <span id="moreText" style="display:none;">{{ announcement.content }}</span>
+</p>
+
+<button id="toggleBtn">Read more</button>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const btn = document.getElementById("toggleBtn");
+  const shortText = document.getElementById("shortText");
+  const moreText = document.getElementById("moreText");
+
+  btn.addEventListener("click", function () {
+    if (moreText.style.display === "none") {
+      shortText.style.display = "none";   // hide short text
+      moreText.style.display = "inline";  // show full text
+      btn.textContent = "Show less";
+    } else {
+      shortText.style.display = "inline"; // show short text again
+      moreText.style.display = "none";    // hide full text
+      btn.textContent = "Read more";
+    }
+  });
+});
+</script>
+{% endblock %}
